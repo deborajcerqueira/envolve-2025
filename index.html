@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envolve – Genealogia & Templo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#b49bc8;--dark:#7a5fa0;--light:#f8f5fc;--d1:#b49bc8;--d2:#f4956a;--d3:#daa800;--d4:#e86a5a;--d5:#c5d96a;--text:#2d2d2d;--muted:#888;--border:#e8e0f0}
+body{font-family:'DM Sans',sans-serif;background:var(--light);min-height:100vh;color:var(--text)}
+.nav{background:var(--brand);padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(180,155,200,.3)}
+.logo-wrap{background:white;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-title{color:white;font-family:'Lora',serif;font-size:20px;letter-spacing:.08em}
+.nav-sub{color:rgba(255,255,255,.65);font-size:11px}
+.back-btn{margin-left:auto;background:rgba(255,255,255,.18);border:none;color:white;padding:6px 16px;border-radius:20px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:24px 16px 48px}
+.view{display:none}.view.active{display:block}
+.field{margin-top:14px}
+.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;background:white;transition:border-color .2s}
+input:focus{border-color:var(--brand)}
+.err{color:var(--d4);font-size:12px;margin-top:6px;min-height:16px}
+.btn{width:100%;padding:13px;border-radius:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:none;transition:all .2s;margin-top:10px}
+.btn-p{background:var(--brand);color:white}.btn-p:hover{background:var(--dark)}
+.btn-s{background:white;color:var(--dark);border:1.5px solid var(--brand)}
+.btn-g{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-no{background:#ffeaea;color:var(--d4);border:1px solid var(--d4);padding:7px 12px;border-radius:9px;font-size:12px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif}
+.btn-yes{background:#e8f5e9;color:#2e7d32;border:1px solid #4caf50;padding:7px 12px;border-radius:9px;font-size:12px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif}
+.prog-card{background:white;border-radius:18px;border:2px solid var(--brand);overflow:hidden;margin-bottom:16px;box-shadow:0 4px 20px rgba(180,155,200,.15)}
+.card-hdr{background:var(--brand);padding:16px 20px;display:flex;align-items:center;gap:14px}
+.card-logo{background:white;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-body{padding:18px 20px}
+.plabel{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;font-weight:500}
+.pname{font-family:'Lora',serif;font-size:20px;color:var(--dark);margin-bottom:18px}
+.stamp-row{display:flex;justify-content:space-between;margin-bottom:16px}
+.stamp-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.stamp-circle{width:48px;height:48px;border-radius:50%;border:2px dashed #ddd;display:flex;align-items:center;justify-content:center}
+.stamp-name{font-size:8px;text-align:center;color:var(--muted);line-height:1.3;font-weight:500}
+.stamp-name.earned{color:var(--dark);font-weight:600}
+.card-footer{border-top:1px dashed var(--border);padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.levels-box{background:white;border-radius:14px;padding:16px 18px;border:1px solid var(--border)}
+.level-item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f5f0fa}
+.level-item:last-child{border-bottom:none}
+.section-title{font-family:'Lora',serif;font-weight:400;font-size:24px;color:var(--dark);margin-bottom:24px}
+.hero{text-align:center;padding:36px 0 28px}
+.hero-title{font-family:'Lora',serif;font-weight:400;font-size:26px;color:var(--dark);margin:16px 0 6px}
+.hero-sub{color:var(--muted);font-size:13px}
+.p-row{background:white;border-radius:12px;padding:13px 16px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:13px;margin-bottom:8px;transition:all .2s}
+.p-row:hover{border-color:var(--brand);box-shadow:0 4px 12px rgba(180,155,200,.15)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--light);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:17px;color:var(--dark);flex-shrink:0}
+.dots-mini{display:flex;gap:4px}
+.dot-mini{width:11px;height:11px;border-radius:50%}
+.lrow{background:white;border-radius:12px;padding:13px 16px;border:1px solid var(--border);display:flex;align-items:center;gap:13px;margin-bottom:8px}
+.licon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:11px}
+.stamp-btn{background:var(--light);color:var(--dark);border:1px solid var(--brand);padding:7px 13px;border-radius:9px;font-size:12px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.confirm-btns{display:flex;gap:6px}
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
+.stat-box{background:white;border-radius:10px;padding:10px 4px;text-align:center;border:1px solid var(--border)}
+.loading{text-align:center;padding:48px;color:var(--brand);font-size:14px}
+.spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="nav">
+  <div class="logo-wrap"><svg id="nav-logo" width="30" height="30" viewBox="0 0 30 30"></svg></div>
+  <div><div class="nav-title">envolve</div><div class="nav-sub">Genealogia & Templo · 2025</div></div>
+  <button class="back-btn" id="back-btn" style="display:none" onclick="goHome()">← Início</button>
+</div>
+<div class="wrap">
+
+  <div class="view active" id="view-home">
+    <div class="hero">
+      <svg width="90" height="90" viewBox="0 0 90 90" id="hero-logo"></svg>
+      <h2 class="hero-title">Genealogia & Templo</h2>
+      <p class="hero-sub">Programa da Ala · 2025</p>
+    </div>
+    <button class="btn btn-p" onclick="showView('register')">Registar-me no programa</button>
+    <button class="btn btn-s" onclick="showView('lookup')">Ver o meu progresso</button>
+    <button class="btn btn-g" style="margin-top:16px" onclick="showView('admin-login')">Acesso administrador</button>
+  </div>
+
+  <div class="view" id="view-register">
+    <h2 class="section-title">Registo</h2>
+    <div class="field"><label>Nome completo</label><input type="text" id="reg-name" placeholder="O teu nome"/></div>
+    <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="email@exemplo.com"/></div>
+    <div class="err" id="reg-err"></div>
+    <button class="btn btn-p" onclick="doRegister()">Registar</button>
+    <button class="btn btn-g" onclick="goHome()">Cancelar</button>
+  </div>
+
+  <div class="view" id="view-lookup">
+    <h2 class="section-title">Ver progresso</h2>
+    <div class="field"><label>Email com que te registaste</label>
+      <input type="email" id="lookup-email" placeholder="email@exemplo.com"/>
+    </div>
+    <div class="err" id="lookup-err"></div>
+    <button class="btn btn-p" onclick="doLookup()">Ver progresso</button>
+    <button class="btn btn-g" onclick="goHome()">Cancelar</button>
+  </div>
+
+  <div class="view" id="view-profile">
+    <div class="prog-card" id="profile-card"></div>
+    <div id="profile-levels"></div>
+  </div>
+
+  <div class="view" id="view-admin-login">
+    <h2 class="section-title">Administrador</h2>
+    <div class="field"><label>Palavra-passe</label>
+      <input type="password" id="admin-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdminLogin()"/>
+    </div>
+    <div class="err" id="admin-err"></div>
+    <button class="btn btn-p" onclick="doAdminLogin()">Entrar</button>
+    <button class="btn btn-g" onclick="goHome()">Cancelar</button>
+  </div>
+
+  <div class="view" id="view-admin">
+    <h2 class="section-title" id="admin-title">Painel</h2>
+    <div class="stat-grid" id="admin-stats"></div>
+    <div id="admin-list"></div>
+  </div>
+
+  <div class="view" id="view-admin-detail">
+    <div id="detail-header" style="background:white;border-radius:14px;padding:16px 18px;border:1px solid var(--border);margin-bottom:16px"></div>
+    <p style="color:var(--dark);font-size:13px;font-weight:600;margin-bottom:10px">Carimbar nível:</p>
+    <div id="detail-levels"></div>
+    <button class="btn btn-g" style="margin-top:8px" onclick="showView('admin')">← Voltar</button>
+  </div>
+
+  <div class="view" id="view-loading">
+    <div class="loading"><div class="spinner"></div>A carregar...</div>
+  </div>
+
+</div>
+<script>
+// ── CONFIGURAÇÃO ──────────────────────────────────────
+const SCRIPT_URL  = 'https://script.google.com/macros/s/AKfycby_zn9mmqoDWYut4w_ikNUxbuljwLR7wE7EEqv7Es6-l1sGYX8549wsd-0ZdcH7C68/exec';
+const ADMIN_PW    = 'envolve2025';
+const ADMIN_TOKEN = 'envolve_admin_2025';
+const DOTS   = ['#b49bc8','#f4956a','#daa800','#e86a5a','#c5d96a'];
+const LEVELS = ['Descobridor','Explorador','Investigador','Conector','Mentor'];
+const DESCS  = ['Primeiros passos no FamilySearch','Navego pela história da família','Pesquiso registos históricos','Ligo famílias e elimino duplicados','Pronto para ensinar a comunidade'];
+let participants=[], currentP=null, selectedP=null, adminAuth=false;
+
+// ── LOGO ──────────────────────────────────────────────
+function drawLogo(el,cx,cy,R,dr){
+  const angles=[115,152,180,208,245],cols=['#f4956a','#b49bc8','#daa800','#e86a5a','#c5d96a'],ar=R*0.76;
+  let h=`<circle cx="${cx}" cy="${cy}" r="${ar}" fill="none" stroke="#e0d8f0" stroke-width="1.2" stroke-dasharray="2.5,2"/>`;
+  angles.forEach((a,i)=>{const r=a*Math.PI/180;h+=`<circle cx="${(cx+ar*Math.cos(r)).toFixed(1)}" cy="${(cy-ar*Math.sin(r)).toFixed(1)}" r="${dr}" fill="${cols[i]}"/>`;});
+  el.innerHTML=h;
+}
+function initLogos(){
+  drawLogo(document.getElementById('nav-logo'),15,15,13,2.8);
+  drawLogo(document.getElementById('hero-logo'),45,45,38,7.5);
+}
+
+// ── API ───────────────────────────────────────────────
+async function apiGet(){
+  const r=await fetch(SCRIPT_URL);
+  if(!r.ok) throw new Error('Erro');
+  return r.json();
+}
+async function apiPost(body){
+  const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('Erro');
+  return r.json();
+}
+async function loadData(){
+  const j=await apiGet();
+  participants=j.participants||[];
+}
+
+// ── NAVEGAÇÃO ─────────────────────────────────────────
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  document.getElementById('back-btn').style.display=id==='home'?'none':'block';
+}
+function goHome(){
+  showView('home');
+  ['reg-err','lookup-err','admin-err'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});
+}
+
+// ── REGISTO ───────────────────────────────────────────
+async function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim().toLowerCase();
+  if(!name||!email){document.getElementById('reg-err').textContent='Preenche todos os campos.';return;}
+  showView('loading');
+  try{
+    const j=await apiPost({action:'register',name,email});
+    if(!j.ok) throw new Error(j.error);
+    currentP=j.participant; showProfile();
+  }catch(e){showView('register');document.getElementById('reg-err').textContent='Erro ao registar. Tenta novamente.';}
+}
+
+// ── CONSULTA ──────────────────────────────────────────
+async function doLookup(){
+  const email=document.getElementById('lookup-email').value.trim().toLowerCase();
+  if(!email) return;
+  showView('loading');
+  try{
+    await loadData();
+    const p=participants.find(p=>p.email===email);
+    if(p){currentP=p;showProfile();}
+    else{showView('lookup');document.getElementById('lookup-err').textContent='Email não encontrado. Regista-te primeiro.';}
+  }catch(e){showView('lookup');document.getElementById('lookup-err').textContent='Erro de ligação.';}
+}
+
+// ── PERFIL ────────────────────────────────────────────
+function showProfile(){
+  const p=currentP;
+  let stamps='';
+  LEVELS.forEach((l,i)=>{
+    const e=p.levels[i];
+    stamps+=`<div class="stamp-item">
+      <div class="stamp-circle" style="${e?`border:2px solid ${DOTS[i]};background:${DOTS[i]}22`:'border:2px dashed #ddd'}">
+        ${e?`<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${DOTS[i]}"/><path d="M7 12l4 4 6-6" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`:'<div style="width:10px;height:10px;border-radius:50%;background:#eee"></div>'}
+      </div>
+      <div class="stamp-name ${e?'earned':''}">${l}</div>
+    </div>`;
+  });
+  document.getElementById('profile-card').innerHTML=`
+    <div class="card-hdr">
+      <div class="card-logo"><svg width="32" height="32" viewBox="0 0 32 32" id="pc-logo"></svg></div>
+      <div><div style="color:white;font-family:'Lora',serif;font-size:18px;letter-spacing:.08em">envolve</div>
+      <div style="color:rgba(255,255,255,.7);font-size:9px;margin-top:1px">Genealogia & Templo · 2025</div></div>
+    </div>
+    <div class="card-body">
+      <div class="plabel">Participante</div>
+      <div class="pname">${p.name}</div>
+      <div class="stamp-row">${stamps}</div>
+      <div class="card-footer">
+        <span style="font-size:10px;color:var(--muted)">Jan — Set 2025</span>
+        <span style="font-size:10px;color:var(--brand);font-style:italic;font-family:'Lora',serif">"Envolve a tua família"</span>
+      </div>
+    </div>`;
+  drawLogo(document.getElementById('pc-logo'),16,16,13,2.8);
+  const earned=p.levels.filter(Boolean).length;
+  let lh=`<div class="levels-box"><div style="font-size:13px;color:var(--dark);font-weight:600;margin-bottom:12px">
+    ${earned===0?'Começa a tua jornada! 🌱':earned===5?'🎉 Programa concluído!':'Nível atual: '+LEVELS[earned-1]}
+  </div>`;
+  LEVELS.forEach((l,i)=>{
+    const e=p.levels[i];
+    lh+=`<div class="level-item">
+      <div style="width:14px;height:14px;border-radius:50%;background:${e?DOTS[i]:'#eee'};flex-shrink:0"></div>
+      <div style="font-size:13px;color:${e?'var(--text)':'var(--muted)'};flex:1">${l}</div>
+      ${e?`<div style="font-size:11px;color:${DOTS[i]};font-weight:600">✓ Conquistado</div>`:''}
+    </div>`;
+  });
+  document.getElementById('profile-levels').innerHTML=lh+'</div>';
+  showView('profile');
+}
+
+// ── ADMIN ─────────────────────────────────────────────
+function doAdminLogin(){
+  if(document.getElementById('admin-pw').value===ADMIN_PW){
+    adminAuth=true; showView('loading');
+    loadData().then(()=>{renderAdmin();showView('admin');})
+      .catch(()=>{showView('admin-login');document.getElementById('admin-err').textContent='Erro ao carregar dados.';});
+  }else document.getElementById('admin-err').textContent='Palavra-passe incorreta.';
+}
+function renderAdmin(){
+  document.getElementById('admin-title').textContent=`${participants.length} participante${participants.length!==1?'s':''}`;
+  document.getElementById('admin-stats').innerHTML=LEVELS.map((l,i)=>{
+    const cnt=participants.filter(p=>p.levels[i]).length;
+    return `<div class="stat-box"><div style="width:10px;height:10px;border-radius:50%;background:${DOTS[i]};margin:0 auto 4px"></div><div style="font-size:17px;font-weight:600;color:var(--dark)">${cnt}</div><div style="font-size:8px;color:var(--muted);line-height:1.3">${l}</div></div>`;
+  }).join('');
+  const list=document.getElementById('admin-list');
+  if(!participants.length){list.innerHTML='<div style="text-align:center;color:var(--muted);padding:48px 0;font-size:14px">Ainda não há participantes registados.</div>';return;}
+  list.innerHTML=participants.map(p=>{
+    const dots=p.levels.map((l,i)=>`<div class="dot-mini" style="background:${l?DOTS[i]:'#eee'}"></div>`).join('');
+    return `<div class="p-row" onclick="selectParticipant('${p.id}')">
+      <div class="avatar">${p.name.charAt(0).toUpperCase()}</div>
+      <div style="flex:1"><div style="font-size:14px;color:var(--dark);font-weight:500">${p.name}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">${p.email}</div></div>
+      <div class="dots-mini">${dots}</div>
+    </div>`;
+  }).join('');
+}
+function selectParticipant(id){selectedP=participants.find(p=>p.id===id);renderDetail();showView('admin-detail');}
+function renderDetail(){
+  const p=selectedP;
+  document.getElementById('detail-header').innerHTML=`
+    <div style="font-family:'Lora',serif;font-size:20px;color:var(--dark)">${p.name}</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:3px">${p.email} · Desde ${p.joined}</div>`;
+  document.getElementById('detail-levels').innerHTML=LEVELS.map((l,i)=>{
+    const e=p.levels[i];
+    const btn=e?`<span style="font-size:12px;color:${DOTS[i]};font-weight:600">✓ Feito</span>`:`<button class="stamp-btn" id="sb-${i}" onclick="askStamp(${i})">Carimbar</button>`;
+    return `<div class="lrow">
+      <div class="licon" style="background:${e?DOTS[i]:'var(--light)'}">
+        ${e?`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12l5 5 9-9" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`:`<span style="color:var(--brand)">N${i+1}</span>`}
+      </div>
+      <div style="flex:1"><div style="font-size:14px;color:${e?DOTS[i]:'var(--dark)'};font-weight:500">${l}</div><div style="font-size:11px;color:var(--muted);margin-top:1px">${DESCS[i]}</div></div>
+      ${btn}
+    </div>`;
+  }).join('');
+}
+function askStamp(i){
+  document.getElementById('sb-'+i).outerHTML=`<div class="confirm-btns"><button class="btn-no" onclick="renderDetail()">✕ Não</button><button class="btn-yes" onclick="doStamp(${i})">✓ Confirmar</button></div>`;
+}
+async function doStamp(i){
+  const email=selectedP.email;
+  showView('loading');
+  try{
+    const j=await apiPost({action:'stamp',token:ADMIN_TOKEN,email,level:i});
+    if(!j.ok) throw new Error(j.error);
+    await loadData();
+    selectedP=participants.find(p=>p.email===email);
+    renderDetail();renderAdmin();showView('admin-detail');
+  }catch(e){renderDetail();showView('admin-detail');}
+}
+
+// ── INIT ──────────────────────────────────────────────
+initLogos();
+showView('home');
+</script>
+</body>
+</html>
