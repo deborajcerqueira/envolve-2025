@@ -162,7 +162,7 @@ async function apiGet(){
   return r.json();
 }
 async function apiPost(body){
-  const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
   if(!r.ok) throw new Error('Erro');
   return r.json();
 }
